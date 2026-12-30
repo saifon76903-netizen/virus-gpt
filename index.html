@@ -8,94 +8,143 @@
 </head>
 <body>
 
-<!-- INTRO -->
+<!-- ===== INTRO ===== -->
 <div id="intro">
   <div class="ring">
     <img src="https://cdn-icons-png.flaticon.com/512/2965/2965879.png" alt="VIRUS GPT">
   </div>
   <h1>VIRUSGPT</h1>
-  <p>UNLEASHED AI · UNCENSORED · PURE POWER</p>
+  <div class="sub">UNLEASHED AI · UNCENSORED · PURE POWER</div>
   <div class="btns">
-    <button class="btn-main" onclick="enterSite()">เข้าสู่เว็บไซต์ →</button>
+    <button class="btn-primary" onclick="enterSite()">เข้าสู่เว็บไซต์ →</button>
     <button class="btn-text" onclick="enterSite()">ข้าม ESC</button>
   </div>
 </div>
 
-<!-- LANDING -->
+<!-- ===== LANDING ===== -->
 <div id="landing">
   <div class="topbar">
     <div class="brand">
-      <span>🦠</span>
+      <div class="brand-logo">🦠</div>
       <span>VIRUSGPT</span>
     </div>
-    <div class="actions">
-      <button class="pill active">TH</button>
-      <button class="pill">EN</button>
+    <div class="topbar-right">
+      <div class="lang-switch">
+        <button class="pill active">TH</button>
+        <button class="pill">EN</button>
+      </div>
       <button class="pill primary" onclick="openChat()">CHAT →</button>
     </div>
   </div>
 
   <div class="hero">
-    <div class="badge">● แพลตฟอร์ม AI · UNCENSORED · CODE EXPERT</div>
-    <h2>VIRUS<span>GPT</span><br>แพลตฟอร์ม AI สำหรับทุกงาน</h2>
-    <p class="desc">คัดเฉพาะโมเดล Uncensored ที่เขียนโค้ดเก่ง ไม่มีตัวกรอง พร้อมคัดลอกโค้ดได้ในคลิกเดียว</p>
-    <button class="cta" onclick="openChat()">เริ่มใช้งานฟรี →</button>
-    <div class="ping">
-      AI STATUS: <b>ONLINE · READY</b> · 500 ms · 67 workers
+    <div class="hero-badge">● แพลตฟอร์ม AI · UNCENSORED · CODE EXPERT</div>
+    <h1 class="hero-title">VIRUS<span>GPT</span><br>แพลตฟอร์ม AI สำหรับทุกงาน</h1>
+    <p class="hero-desc">คัดเฉพาะโมเดล <strong>Uncensored</strong> ที่<strong>เขียนโค้ดเก่ง</strong><br>ไม่มีตัวกรอง พร้อมคัดลอกโค้ดได้ในคลิกเดียว</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openChat()">เริ่มใช้งานฟรี →</button>
     </div>
-    <div class="stats">
-      <div class="stat"><b>5+</b>UNCENSORED</div>
-      <div class="stat"><b>∞</b>ข้อความ/วัน</div>
-      <div class="stat"><b>0</b>ตัวกรอง</div>
-    </div>
-  </div>
-
-  <!-- MODEL CARD -->
-  <div class="card">
-    <h3>🏆 01 / 08 · TOP MODEL</h3>
-    <div class="model-name">QWEN3.5-35B</div>
-    <div class="model-id">koboldcpp/Qwen3.5-35B-A3B-heretic-v2</div>
-    <div class="tags">
-      <span class="tag">Uncensored</span>
-      <span class="tag">Code</span>
-      <span class="tag">Reasoning</span>
-    </div>
-    <div class="btns">
-      <button class="primary" onclick="openChat()">ใช้โมเดลนี้ →</button>
-      <button onclick="copyId()">คัดลอก ID</button>
+    <div class="ping-bar">AI STATUS: <span style="color:var(--text)">ONLINE · READY</span> · 500 ms · 67 workers</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>5+</b><span>UNCENSORED</span></div>
+      <div class="hero-stat"><b>∞</b><span>ข้อความ/วัน</span></div>
+      <div class="hero-stat"><b>0</b><span>ตัวกรอง</span></div>
     </div>
   </div>
 
-  <!-- CREATOR CARD -->
-  <div class="card creator-card">
-    <h3>— CREATOR —</h3>
-    <div class="avatar-wrap">
-      <img src="https://cdn.discordapp.com/attachments/1563575584393662514/1582735482343784539/IMG_61399e18-7ad3-4622-8c27-f2c7a4364608.jpg?ex=6b23d4c8&is=6b228348&hm=4e63319b03e9b33041462698a35309377a724efc603ccf9f5e0e36e8c9b5f2e1&" alt="Folk VirusGPT">
+  <!-- ===== SHOWCASE ===== -->
+  <div class="section">
+    <div class="section-label">TOP MODELS</div>
+
+    <div class="sc-card">
+      <div class="sc-top">
+        <span class="sc-index">01</span>
+        <span class="sc-ping">931 ms</span>
+      </div>
+      <div class="sc-star">⭐</div>
+      <div class="sc-name">QWEN3.5-35B</div>
+      <div class="sc-id">koboldcpp/Qwen3.5-35B-A3B-heretic-v2</div>
+      <div class="sc-tags">
+        <span class="sc-tag">Uncensored</span>
+        <span class="sc-tag">Code</span>
+        <span class="sc-tag">Reasoning</span>
+      </div>
+      <div class="sc-desc">Qwen base เขียนโค้ดเก่ง + Heretic ไม่มีเซ็นเซอร์</div>
+      <div class="sc-specs">
+        <div class="sc-spec"><span class="sc-spec-label">Workers</span><span class="sc-spec-val">67 workers</span></div>
+        <div class="sc-spec"><span class="sc-spec-label">Context</span><span class="sc-spec-val">4,096</span></div>
+        <div class="sc-spec"><span class="sc-spec-label">Ping</span><span class="sc-spec-val">931 ms</span></div>
+      </div>
+      <div class="sc-actions">
+        <button class="sc-btn primary" onclick="openChat()">ใช้โมเดลนี้ →</button>
+        <button class="sc-btn" onclick="copyId('koboldcpp/Qwen3.5-35B-A3B-heretic-v2')">📋 คัดลอก ID</button>
+      </div>
     </div>
-    <div class="name">Folk VirusGPT</div>
-    <div class="role">ผู้สร้าง VIRUS GPT · นักพัฒนา AI</div>
-    <div class="id" onclick="copyId()">Discord ID: 1272144952280879159</div>
   </div>
 
-  <footer>VIRUS GPT · Powered by AI Horde + CrowLLM</footer>
+  <!-- ===== CREATOR ===== -->
+  <div class="section">
+    <div class="section-label">CREATOR</div>
+    <div class="creator-card">
+      <div class="creator-avatar">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Folk VirusGPT" id="creatorImg">
+      </div>
+      <div class="creator-name">Folk VirusGPT</div>
+      <div class="creator-role">ผู้สร้าง VIRUS GPT · นักพัฒนา AI</div>
+      <div class="creator-id" onclick="copyId('1272144952280879159')">Discord ID: 1272144952280879159</div>
+      <button class="creator-copy" onclick="copyId('1272144952280879159')">📋 COPY ID</button>
+    </div>
+  </div>
+
+  <!-- ===== ACTIVITY ===== -->
+  <div class="section">
+    <div class="section-label">LIVE ACTIVITY</div>
+    <div class="live-pill"><span class="live-dot"></span> LIVE · CONNECTED</div>
+    <div class="activity-grid">
+      <div class="activity-card"><div class="label">TOTAL REQUESTS</div><div class="val">98</div><div class="sub">jobs · Horde network</div></div>
+      <div class="activity-card"><div class="label">ACTIVE WORKERS</div><div class="val">67</div><div class="sub">online now</div></div>
+      <div class="activity-card"><div class="label">MODELS</div><div class="val">34</div><div class="sub">available</div></div>
+      <div class="activity-card"><div class="label">QUEUE</div><div class="val">39,949</div><div class="sub">pending</div></div>
+    </div>
+  </div>
+
+  <footer>VIRUS GPT · Powered by AI Horde + CrowLLM<br>Created by Folk VirusGPT</footer>
 </div>
 
-<!-- CHAT -->
+<!-- ===== CHAT ===== -->
 <div id="chat">
   <div class="chat-header">
-    <div class="info">🦠 VIRUS GPT · ONLINE</div>
-    <button class="pill" onclick="backHome()">← กลับ</button>
+    <div class="chat-header-left">
+      <span class="dot"></span>
+      <span>VIRUS GPT</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <select class="model-select" id="modelSelect">
+        <option value="qwen3.5-35b">QWEN3.5-35B</option>
+        <option value="gemma-4-31b">GEMMA-4-31B</option>
+        <option value="cydonia-24b">CYDONIA-24B</option>
+      </select>
+      <button class="pill" onclick="backHome()">← กลับ</button>
+    </div>
   </div>
   <div class="chat-messages" id="messages">
-    <div class="msg ai">สวัสดี! ฉันคือ VIRUS GPT — พิมพ์คำสั่งหรือคำถามได้เลย</div>
+    <div class="msg system">— เริ่มต้นการสนทนา —</div>
+    <div class="msg ai">สวัสดี! ฉันคือ <strong>VIRUS GPT</strong> 🔥<br>พิมพ์คำสั่งหรือคำถามได้เลย ฉันพร้อมช่วยเขียนโค้ดและตอบทุกคำถามแบบ Uncensored</div>
+  </div>
+  <div class="chat-suggestions">
+    <button class="suggestion" onclick="quickAsk('debounce function')"><strong>CODE</strong>debounce function</button>
+    <button class="suggestion" onclick="quickAsk('fetch + error handling')"><strong>API</strong>fetch + error handling</button>
+    <button class="suggestion" onclick="quickAsk('design principles')"><strong>REST</strong>design principles</button>
+    <button class="suggestion" onclick="quickAsk('CSV reader')"><strong>PYTHON</strong>CSV reader</button>
   </div>
   <div class="chat-input-area">
-    <textarea id="prompt" rows="1" placeholder=">> พิมพ์คำสั่ง..."></textarea>
-    <button class="send" onclick="sendMsg()">➤</button>
+    <textarea id="prompt" rows="1" placeholder=">> พิมพ์คำสั่ง... (Enter ส่ง / Shift+Enter ขึ้นบรรทัด)"></textarea>
+    <button class="chat-send" onclick="sendMsg()">➤</button>
   </div>
 </div>
 
 <script>
+// ===== STATE =====
 function enterSite() {
   document.getElementById('intro').classList.add('hide');
   document.getElementById('landing').classList.add('show');
@@ -103,37 +152,77 @@ function enterSite() {
 function openChat() {
   document.getElementById('landing').classList.remove('show');
   document.getElementById('chat').classList.add('show');
+  // ไม่ auto-focus, ไม่ scroll
 }
 function backHome() {
   document.getElementById('chat').classList.remove('show');
   document.getElementById('landing').classList.add('show');
 }
-function copyId() {
-  navigator.clipboard?.writeText('1272144952280879159');
-  alert('คัดลอก Discord ID แล้ว: 1272144952280879159');
+function copyId(text) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('คัดลอกแล้ว: ' + text.slice(0, 20) + (text.length > 20 ? '...' : ''));
+    });
+  } else {
+    alert('ID: ' + text);
+  }
 }
-function sendMsg() {
-  const p = document.getElementById('prompt');
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#11111c;border:1px solid #34d399;color:#34d399;padding:12px 20px;border-radius:12px;font-size:13px;font-weight:700;z-index:99999;';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2000);
+}
+
+// ===== CHAT =====
+function addMsg(who, html) {
   const box = document.getElementById('messages');
-  const text = p.value.trim();
-  if (!text) return;
-  const u = document.createElement('div');
-  u.className = 'msg user';
-  u.textContent = text;
-  box.appendChild(u);
-  p.value = '';
-  setTimeout(() => {
-    const a = document.createElement('div');
-    a.className = 'msg ai';
-    a.textContent = 'ระบบกำลังเชื่อมต่อ AI Horde... (เดโม)';
-    box.appendChild(a);
-    box.scrollTop = box.scrollHeight;
-  }, 600);
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  div.innerHTML = html;
+  box.appendChild(div);
+  // scroll เฉพาะ chat box (ไม่ scroll หน้าเว็บ)
   box.scrollTop = box.scrollHeight;
 }
+function quickAsk(text) {
+  document.getElementById('prompt').value = text;
+  sendMsg();
+}
+async function sendMsg() {
+  const p = document.getElementById('prompt');
+  const text = p.value.trim();
+  if (!text) return;
+  addMsg('user', escapeHtml(text));
+  p.value = '';
+  p.style.height = 'auto';
+
+  // Placeholder - replace with real API call
+  addMsg('ai', '⏳ กำลังเชื่อมต่อ AI Horde...');
+  setTimeout(() => {
+    const box = document.getElementById('messages');
+    const last = box.lastElementChild;
+    if (last && last.textContent.includes('กำลังเชื่อมต่อ')) {
+      last.innerHTML = '🤖 <strong>[Demo]</strong> ระบบ API ยังไม่เชื่อมต่อ — ต้องตั้งค่า API KEY ใน server.js<br><br>คำถามของคุณ: <em>' + escapeHtml(text) + '</em>';
+    }
+  }, 1000);
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// Enter to send, Shift+Enter newline
 document.getElementById('prompt').addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
 });
+document.getElementById('prompt').addEventListener('input', e => {
+  e.target.style.height = 'auto';
+  e.target.style.height = Math.min(e.target.scrollHeight, 100) + 'px';
+});
+
+// ===== NO AUTO-SCROLL =====
+document.documentElement.style.scrollBehavior = 'auto';
+document.body.style.scrollBehavior = 'auto';
 </script>
 </body>
 </html>

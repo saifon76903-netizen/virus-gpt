@@ -2945,3 +2945,65 @@ aside.sidebar.open,
 
 /* ลบ pseudo/absolute ที่ดันจอ */
 body::before, body::after { display: none !important; }
+
+/* ============ FIX SCROLL: ปลดล็อกการเลื่อนหน้าจอ ============ */
+html {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  position: static !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+/* ปลด fixed/overflow:hidden ของหน้า intro/landing/chat */
+#bzIntro, .bz-intro, .intro {
+  position: absolute !important;
+  inset: 0 !important;
+  height: 100vh !important;
+  overflow: hidden !important;
+}
+#bzIntro.hidden, .bz-intro.hidden, .intro.hidden {
+  display: none !important;
+}
+
+/* landing/hero: เลื่อนได้เต็มที่ */
+.landing, section.landing, .hero {
+  min-height: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding-bottom: 80px !important;
+}
+
+/* chat-app: scroll ภายใน */
+.chat-app {
+  min-height: 100vh !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+.chat-area, .chat-messages, .message-list {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+/* ปุ่มข้าม/เข้าสู่เว็บ ต้องกดได้ */
+.bz-intro-skip, .bz-intro-btn, #enterBtn, .nav-enter-btn {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 10 !important;
+  position: relative !important;
+}
+
+/* บังคับ sticky bottom ไม่ดัน content */
+.composer, .chat-input, .input-area {
+  position: sticky !important;
+  bottom: 0 !important;
+}

@@ -455,6 +455,9 @@ setInterval(refreshHordeModels, 15000);
     { group:"horde", name:"CYDONIA-24B", icon:"🔥", id:"koboldcpp/Cydonia-24B-v4.3-heretic-Q4_K_M", desc:"24B Heretic เหมาะกับงานยาว", tags:["Uncensored","Long"], context:"4,096" },
     { group:"crow", name:"TYPHOON 2.5", icon:"🇹🇭", id:"typhoon-v2.5-30b-a3b-instruct", desc:"ไทยดี + เขียนโค้ดเก่ง (CrowLLM)", tags:["Thai","Code","CrowLLM"], context:"128K" },
     { group:"crow", name:"NEMOTRON 3.5", icon:"🔓", id:"nemotron-3.5-lightning-30b-a3b-uncensored:free", desc:"Uncensored ฟรี (CrowLLM)", tags:["Uncensored","Free"], context:"32K" },
+    { group:"horde", name:"GEMMA-4-26B", icon:"💎", id:"koboldcpp/gemma-4-26B-A4B-it-uncensored-heretic", desc:"26B Uncensored — willingness 9.2", tags:["Uncensored","26B","Fast"], context:"4,096" },
+    { group:"horde", name:"GEMMA-4-E4B", icon:"⚡", id:"koboldcpp/Gemma-4-E4B-it-Ultra-Uncensored-Heretic", desc:"8B เบา รันไว · คิวนาน", tags:["Uncensored","Fast","Light"], context:"4,096" },
+    { group:"crow", name:"NEMOTRON ULTRA 550B", icon:"🔓", id:"nemotron-3-ultra-550b-a55b-uncensored:free", desc:"550B Uncensored — ใหญ่สุดใน CrowLLM", tags:["Uncensored","550B","Free"], context:"128K" },
   ];
 
   let current = 0, filter = "all";

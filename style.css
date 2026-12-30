@@ -2810,3 +2810,138 @@ button, a, span, p, h1, h2, h3, h4 { max-width: 100% !important; }
     box-shadow: 0 0 60px rgba(0,0,0,0.8) !important;
   }
 }
+
+/* ================= NUKE ALL LAYOUT BUGS ================= */
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: hidden !important;
+  position: relative !important;
+  left: 0 !important;
+  right: 0 !important;
+  transform: none !important;
+  float: none !important;
+  display: block !important;
+}
+
+/* บังคับทุก container หลักให้เต็มจอและไม่ดันไปทางขวา */
+body > *,
+.landing,
+section.landing,
+.hero,
+.chat-app,
+.main,
+main.main,
+.chat-area,
+section.chat-area {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  left: auto !important;
+  right: auto !important;
+  position: relative !important;
+  transform: none !important;
+  float: none !important;
+  text-align: left !important;
+}
+
+/* ยกเลิก grid/flex ทั้งหมดที่ทำให้บีบจอ */
+.landing,
+.hero,
+.chat-app,
+.chat-body,
+.main {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+}
+
+/* บังคับทุก element ลูกให้กว้างเต็มและไม่ลอยขวา */
+.hero *,
+.landing *,
+.chat-area * {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  float: none !important;
+  position: static !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* บังคับตัวหนังสือไม่ให้หดเป็นคอลัมน์แคบๆ */
+.hero h1,
+.hero h2,
+.hero p,
+.hero-badge,
+.hero-sub,
+.hero-desc,
+.hero-actions,
+.nav,
+.nav-right,
+.brand,
+.kicker {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  display: block !important;
+  text-align: center !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+}
+
+/* ปุ่ม CHAT / nav */
+.nav,
+.nav-right,
+.nav-enter-btn,
+.hero-actions button,
+.hero-actions a {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 0 auto !important;
+}
+
+/* Sidebar: บังคับหลบออกนอกจอทางซ้าย */
+.sidebar,
+aside.sidebar,
+.chat-sidebar,
+[class*="sidebar"] {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: min(85vw, 300px) !important;
+  max-width: 85vw !important;
+  transform: translateX(-100vw) !important;
+  transition: transform .3s ease !important;
+  z-index: 9999 !important;
+}
+.sidebar.open,
+aside.sidebar.open,
+.chat-sidebar.open,
+[class*="sidebar"].open {
+  transform: translateX(0) !important;
+}
+
+/* ปิด position absolute ที่ทำให้ลอยขวา */
+[style*="right"] { right: auto !important; }
+[style*="left"]  { left: auto !important; }
+
+/* ลบ pseudo/absolute ที่ดันจอ */
+body::before, body::after { display: none !important; }

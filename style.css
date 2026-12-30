@@ -3274,3 +3274,67 @@ html { scroll-behavior: auto !important; }
 .composer-bar textarea, .composer textarea {
   scroll-behavior: auto !important;
 }
+
+/* ============ FIX FINAL: CREATOR RING + INTRO/LANDING ============ */
+
+/* 1. บังคับ creator-frame เป็นวงกลมเดียว ไม่ให้มี ring ซ้อน */
+.creator-frame {
+  position: relative !important;
+  width: 110px !important;
+  height: 110px !important;
+  max-width: 110px !important;
+  max-height: 110px !important;
+  margin: 0 auto 12px auto !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: #1a0a12 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* รูปโปรไฟล์หลัก */
+.creator-frame > img,
+.creator-frame .frame-img {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  display: block !important;
+  margin: 0 !important;
+}
+
+/* ซ่อนวง歯/ring decorative ทั้งหมดที่ซ้อนทับ creator-frame */
+.creator-frame .bz-ring-img,
+.creator-frame .bz-ring-logo-img,
+.creator-frame .portal-ring,
+.creator-frame .portal,
+.creator-frame .bz-intro-ring {
+  display: none !important;
+}
+
+/* 2. Intro/Landing: แยกขาด */
+.bz-intro {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  background: #050507 !important;
+}
+.bz-intro.hidden {
+  display: none !important;
+  pointer-events: none !important;
+}
+.landing {
+  position: relative !important;
+  z-index: 1 !important;
+}
+.landing.hidden {
+  display: none !important;
+}
+
+/* 3. ปิด auto-scroll ทั้งหมด */
+html, body, * {
+  scroll-behavior: auto !important;
+}

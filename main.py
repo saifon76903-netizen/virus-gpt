@@ -3,6 +3,7 @@ from flask_cors import CORS
 from dotenv import load_dotenv
 import requests, os, pathlib, time, hmac, hashlib, base64, json
 from collections import defaultdict
+from auth import auth_bp
 import threading
 
 load_dotenv(pathlib.Path(__file__).parent / ".env")
@@ -59,6 +60,7 @@ def require_admin():
 ROOT = pathlib.Path(__file__).parent
 app = Flask(__name__, static_folder=str(ROOT), static_url_path="")
 CORS(app)
+app.register_blueprint(auth_bp)
 
 @app.route("/")
 def root():

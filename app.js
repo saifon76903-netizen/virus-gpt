@@ -274,7 +274,8 @@ async function runHorde(modelId, bubble) {
   if (!r.ok) { const t = await r.text().catch(() => ""); throw new Error(`Horde ${r.status}: ${t.slice(0, 200)}`); }
   const { job_id } = await r.json();
   if (!job_id) throw new Error("no job id");
-  bubble.textContent = "▌ กำลังประมวลผล...";
+  const think = createThinkingBox(bubble);
+  let lastQueue = "กำลังประมวลผล...";
   let full = "", done = false, elapsed = 0;
   const MAX_WAIT_MS = 120000;
   while (!done && elapsed < MAX_WAIT_MS) {
@@ -286,11 +287,16 @@ async function runHorde(modelId, bubble) {
     if (st.faulted) throw new Error(st.message || "faulted");
     if (st.generations && st.generations.length > 0) { full = st.generations[0].text || ""; done = true; }
     else if (st.is_possible === false) throw new Error("no worker for model");
-    else bubble.textContent = `▌ รอคิว... (${Math.round(elapsed / 1000)}s · queue ${st.queue_position ?? "?"})`;
+    else lastQueue = `รอคิว... (${Math.round(elapsed / 1000)}s · queue ${st.queue_position ?? "?"})`;
+      const tb = bubble.querySelector("#thinkBody");
+      if (tb) tb.innerHTML = `<div class="thinking-line">${lastQueue}</div>`;
   }
   if (!done) throw new Error("timeout");
+  think.stop();
+  const elapsed_s = think.elapsed();
   full = stripThink(full.trim());
   bubble.innerHTML = renderMarkdown(full) || "(ไม่มีคำตอบ)";
+  bubble.insertAdjacentHTML("beforeend", `<div class="msg-meta">⏱ ${elapsed_s}s · ${modelId || "auto"}</div>`);
   scrollToBottom();
   messages.push({ role: "assistant", content: full });
   pushRecent(modelId || "AUTO", full);
@@ -298,6 +304,7 @@ async function runHorde(modelId, bubble) {
 }
 
 async function runCrow(model, bubble) {
+  const think = createThinkingBox(bubble);
   const msgs = messages.map((m) => ({ role: m.role, content: m.content }));
   const r = await fetch("/api/chat/crow", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model, messages: msgs }) });
   if (!r.ok) {
@@ -308,8 +315,11 @@ async function runCrow(model, bubble) {
   let j;
   try { j = await r.json(); } catch { throw new Error("CrowLLM invalid response"); }
   const full = stripThink(((j.content || "") + "").trim());
-  if (!full) throw new Error("CrowLLM no content");
+  if (!full) { think.stop(); throw new Error("CrowLLM no content"); }
+  think.stop();
+  const elapsed_s = think.elapsed();
   bubble.innerHTML = renderMarkdown(full) || "(ไม่มีคำตอบ)";
+  bubble.insertAdjacentHTML("beforeend", `<div class="msg-meta">⏱ ${elapsed_s}s · ${model}</div>`);
   scrollToBottom();
   messages.push({ role: "assistant", content: full });
   pushRecent(model, full);
@@ -806,3 +816,79 @@ window.addEventListener("offline", () => { if (typeof showToast === "function") 
 document.addEventListener("visibilitychange", () => {
   document.body.style.animationPlayState = document.hidden ? "paused" : "running";
 });
+
+/* =====================================================
+   THINKING BOX — แสดงเวลาคิด + ระหว่างรอ
+===================================================== */
+function createThinkingBox(bubble) {
+  const box = document.createElement("div");
+  box.className = "thinking-box";
+  box.innerHTML = `
+    <div class="thinking-head">
+      <span class="thinking-icon">✳</span>
+      <span class="thinking-title">กำลังคิด</span>
+      <span class="thinking-dots"><i></i><i></i><i></i></span>
+      <span class="thinking-time" id="thinkTime">0s</span>
+    </div>
+    <div class="thinking-body" id="thinkBody">
+      <div class="thinking-line">กำลังวิเคราะห์คำถาม...</div>
+    </div>
+  `;
+  bubble.innerHTML = "";
+  bubble.appendChild(box);
+
+  const t0 = Date.now();
+  const timeEl = box.querySelector("#thinkTime");
+  const bodyEl = box.querySelector("#thinkBody");
+
+  const steps = [
+    "กำลังวิเคราะห์คำถาม...",
+    "กำลังค้นหาแนวทางที่เหมาะสม...",
+    "กำลังเรียบเรียงคำตอบ...",
+    "กำลังตรวจสอบความถูกต้อง...",
+  ];
+
+  const timer = setInterval(() => {
+    const sec = Math.floor((Date.now() - t0) / 1000);
+    timeEl.textContent = sec + "s";
+  }, 500);
+
+  const stepTimer = setInterval(() => {
+    const idx = Math.floor((Date.now() - t0) / 2000) % steps.length;
+    bodyEl.innerHTML = `<div class="thinking-line">${steps[idx]}</div>`;
+  }, 2000);
+
+  return {
+    stop() {
+      clearInterval(timer);
+      clearInterval(stepTimer);
+    },
+    elapsed() {
+      return Math.floor((Date.now() - t0) / 1000);
+    }
+  };
+}
+
+/* ===== AUTH STATUS IN NAV ===== */
+(function initAuthBadge(){
+  const link = document.getElementById("authLink");
+  if (!link) return;
+  const token = localStorage.getItem("virusgpt_user_token");
+  const email = localStorage.getItem("virusgpt_user_email");
+  if (token && email) {
+    link.textContent = "👤 " + email.split("@")[0];
+    link.title = "ออกจากระบบ";
+    link.href = "#";
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (confirm("ออกจากระบบ?")) {
+        localStorage.removeItem("virusgpt_user_token");
+        localStorage.removeItem("virusgpt_user_email");
+        location.reload();
+      }
+    });
+  } else {
+    link.textContent = "👤";
+    link.title = "เข้าสู่ระบบ / สมัคร";
+  }
+})();

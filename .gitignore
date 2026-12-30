@@ -10,3 +10,5 @@ __pycache__/
 *.pyc
 *.log
 run.sh
+users.db
+users.db-*

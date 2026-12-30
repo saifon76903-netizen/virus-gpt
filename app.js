@@ -385,7 +385,7 @@ els.newChatBtn?.addEventListener("click", () => {
 
 function bindSuggestions() {
   document.querySelectorAll(".suggestion").forEach((btn) => {
-    btn.addEventListener("click", () => { if (els.promptInput) { els.promptInput.value = btn.dataset.prompt || ""; els.promptInput.focus(); } autoCloseSidebarOnMobile(); });
+    btn.addEventListener("click", () => { if (els.promptInput) { els.promptInput.value = btn.dataset.prompt || ""; els.promptInput } autoCloseSidebarOnMobile(); });
   });
 }
 

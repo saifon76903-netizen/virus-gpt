@@ -2,19 +2,28 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040406" />
   <title>VIRUS GPT — Unleashed AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== RESET GLOBAL ===== */
+    html, body {
+      width: 100%; max-width: 100%; min-width: 0;
+      margin: 0; padding: 0; overflow-x: hidden;
+    }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+  </style>
 </head>
 <body>
   <div class="bg-grid"></div>
   <div class="bg-glow"></div>
   <div class="scanline"></div>
 
-  <!-- INTRO OVERLAY -->
+  <!-- INTRO -->
   <div class="bz-intro" id="bzIntro" role="dialog" aria-label="Intro">
     <div class="bz-intro-bg"></div>
     <canvas class="bz-starfield" id="introStars"></canvas>
@@ -22,14 +31,14 @@
       <div class="bz-intro-ring">
         <img src="assets/frame.png?v=3" alt="" aria-hidden="true" class="bz-ring-img" />
         <div class="bz-ring-core">
-          <img class="bz-ring-logo-img" src="assets/logo.png?v=1" alt="Virus GPT Logo" />
+          <img class="bz-ring-logo-img" src="assets/logo.png?v=3" alt="Virus GPT Logo" />
         </div>
       </div>
       <h1 class="bz-intro-title">VIRUS<span>GPT</span></h1>
       <p class="bz-intro-sub">UNLEASHED AI · UNCENSORED · PURE POWER</p>
       <button class="bz-intro-btn" id="introEnterBtn">
         <span>เข้าสู่เว็บไซต์</span>
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
       </button>
       <button class="bz-intro-skip" id="introSkipBtn">ข้าม <kbd>ESC</kbd></button>
     </div>
@@ -43,24 +52,23 @@
         <span class="landing-brand-name">VIRUS<span class="accent">GPT</span></span>
       </div>
       <div class="nav-right">
-                <div class="lang-switch">
+        <div class="lang-switch">
           <button class="lang-btn active" data-lang="th" id="langTH">TH</button>
           <button class="lang-btn" data-lang="en" id="langEN">EN</button>
         </div>
         <a href="signup.html" class="nav-pill" id="authLink" title="Login / Register" style="border-color:rgba(0,255,198,.5);background:rgba(0,255,198,.1);color:#00ffc6">👤</a>
         <a href="admin.html" class="nav-pill muted" title="Admin Panel">⚙</a>
-        <button class="nav-pill muted" id="muteBtn" title="เสียง">🔊</button>
         <button class="nav-enter-btn" id="enterTopBtn">CHAT →</button>
       </div>
     </header>
 
     <div class="hero">
-      <div class="hero-badge" data-i18n="hero.badge">● แพลตฟอร์ม AI · UNCENSORED · CODE EXPERT</div>
+      <div class="hero-badge">● แพลตฟอร์ม AI · UNCENSORED · CODE EXPERT</div>
       <h1 class="hero-title">VIRUS<span class="accent">GPT</span></h1>
-      <h2 class="hero-subtitle" data-i18n="hero.subtitle">แพลตฟอร์ม AI สำหรับทุกงาน</h2>
+      <h2 class="hero-subtitle">แพลตฟอร์ม AI สำหรับทุกงาน</h2>
       <p class="hero-desc">คัดเฉพาะโมเดล <strong>Uncensored</strong> ที่ <strong>เขียนโค้ดเก่ง</strong><br/>ไม่มีตัวกรอง พร้อมคัดลอกโค้ดได้ในคลิกเดียว</p>
       <div class="hero-actions">
-        <button class="btn-primary big" id="enterChatBtn" data-i18n="hero.cta">เริ่มใช้งานฟรี →</button>
+        <button class="btn-primary big" id="enterChatBtn">เริ่มใช้งานฟรี →</button>
       </div>
       <div class="ping-bar" id="pingBar">
         <div class="ping-dot"></div>
@@ -78,9 +86,7 @@
       </div>
     </div>
 
-    <!-- MODEL LIBRARY -->
-        <!-- ===== MODEL SHOWCASE ===== -->
-        <!-- ===== MODEL SHOWCASE (Bluezy-style) ===== -->
+    <!-- SHOWCASE V2 -->
     <section class="showcase-v2" id="models">
       <div class="sc-head">
         <div class="sc-brand">
@@ -132,13 +138,13 @@
         </div>
 
         <div class="sc-card-foot">
-          <button class="sc-btn sc-btn-ghost" id="scPrev" data-i18n="sc.prev">‹ ก่อนหน้า</button>
-          <span class="sc-index" id="scIndex">01 / 05</span>
-          <button class="sc-btn sc-btn-ghost" id="scNext" data-i18n="sc.next">ถัดไป ›</button>
+          <button class="sc-btn sc-btn-ghost" id="scPrev">‹ ก่อนหน้า</button>
+          <span class="sc-index" id="scIndex">01 / 08</span>
+          <button class="sc-btn sc-btn-ghost" id="scNext">ถัดไป ›</button>
         </div>
         <div class="sc-card-actions">
-          <button class="sc-btn sc-btn-primary" id="scUseModel" data-i18n="sc.use">ใช้โมเดลนี้ →</button>
-          <button class="sc-btn sc-btn-outline" id="scCopyId" data-i18n="sc.copy">⧉ คัดลอก ID</button>
+          <button class="sc-btn sc-btn-primary" id="scUseModel">ใช้โมเดลนี้ →</button>
+          <button class="sc-btn sc-btn-outline" id="scCopyId">⧉ คัดลอก ID</button>
         </div>
       </div>
 
@@ -147,11 +153,11 @@
 
     <!-- CREATOR -->
     <section class="creator-section">
-      <h3 class="features-title" data-i18n="models.title">— CREATOR —</h3>
+      <h3 class="features-title">— CREATOR —</h3>
       <div class="creator-card">
         <div class="creator-frame">
-          <img class="avatar-img" src="assets/profile.jpg?v=2" alt="Folk Virusgpt" loading="lazy" />
-          <img class="frame-img" src="assets/frame.png?v=2" alt="" aria-hidden="true" />
+          <img class="avatar-img" src="assets/profile.jpg?v=3" alt="Folk Virusgpt" loading="lazy" />
+          <img class="frame-img" src="assets/frame.png?v=3" alt="" aria-hidden="true" />
         </div>
         <div class="creator-info">
           <h4>Folk <span class="accent">VirusGPT</span></h4>
@@ -170,7 +176,7 @@
       <h3 class="features-title">— LIVE ACTIVITY —</h3>
       <div class="activity-head">
         <span class="live-pill" id="livePill"><i></i> <span>กำลังเชื่อมต่อ</span></span>
-        <button class="view-full-btn" id="viewFullBtn" data-i18n="activity.viewfull">ดูตัวเลขเต็ม</button>
+        <button class="view-full-btn" id="viewFullBtn">ดูตัวเลขเต็ม</button>
       </div>
       <div class="stats-grid">
         <div class="stat-card big accent">
@@ -192,13 +198,25 @@
           <span class="stat-card-num" id="stQueue">—</span>
         </div>
       </div>
+
       <div class="activity-panel">
-        <div class="activity-panel-head"><span>🕒 10 คำขอล่าสุด</span><span class="muted-small">โทเคนรวม</span></div>
-        <ol class="activity-list" id="recentList"><li class="empty-row">ยังไม่มีคำขอ</li></ol>
+        <div class="activity-panel-head">
+          <span>🕒 10 คำขอล่าสุด</span>
+          <span class="muted-small">โทเคนรวม</span>
+        </div>
+        <ol class="activity-list" id="recentList">
+          <li class="empty-row">ยังไม่มีคำขอ</li>
+        </ol>
       </div>
+
       <div class="activity-panel">
-        <div class="activity-panel-head"><span>🏆 5 โมเดลยอดนิยม</span><span class="muted-small">workers online</span></div>
-        <ol class="top-list" id="topModelsList"><li class="empty-row">กำลังโหลด…</li></ol>
+        <div class="activity-panel-head">
+          <span>🏆 5 โมเดลยอดนิยม</span>
+          <span class="muted-small">workers online</span>
+        </div>
+        <ol class="top-list" id="topModelsList">
+          <li class="empty-row">กำลังโหลด…</li>
+        </ol>
       </div>
     </section>
 
@@ -245,16 +263,13 @@
               <option value="horde|koboldcpp/Qwen3.5-35B-A3B-heretic-v2">⭐ QWEN3.5-35B · HERETIC</option>
               <option value="horde|koboldcpp/gemma-4-31B-it-heretic">💎 GEMMA-4-31B · HERETIC</option>
               <option value="horde|koboldcpp/Cydonia-24B-v4.3-heretic-Q4_K_M">🔥 CYDONIA-24B · HERETIC</option>
-            
-              <option value="horde|koboldcpp/gemma-4-26B-A4B-it-uncensored-heretic">💎 GEMMA-4-26B · UNCENSORED</option>
-              <option value="horde|koboldcpp/Gemma-4-E4B-it-Ultra-Uncensored-Heretic">⚡ GEMMA-4-E4B · ULTRA</option>
+              <option value="horde|koboldcpp/G4-MeroMero-26B-A4B-it-uncensored-heretic">⚔️ MERO-MERO-26B · UNCENSORED</option>
+              <option value="horde|koboldcpp/L3-8B-Stheno-v3.2">⚡ STHENO-8B · FAST</option>
             </optgroup>
             <optgroup label="CROWLLM">
               <option value="crow|typhoon-v2.5-30b-a3b-instruct">TYPHOON 2.5 · THAI + CODE</option>
               <option value="crow|nemotron-3.5-lightning-30b-a3b-uncensored:free">NEMOTRON 3.5 · UNCENSORED</option>
-              <option value="crow|particle-1-uncensored:free">PARTICLE-1 · UNCENSORED</option>
-            
-              <option value="crow|nemotron-3-ultra-550b-a55b-uncensored:free">🔓 NEMOTRON ULTRA 550B</option>
+              <option value="crow|nemotron-3-ultra-550b-a55b-uncensored:free">NEMOTRON ULTRA 550B</option>
             </optgroup>
           </select>
         </div>
@@ -277,7 +292,7 @@
 
       <footer class="composer">
         <div class="composer-box">
-          <textarea id="promptInput" rows="1" placeholder=">> พิมพ์คำสั่ง... (Enter ส่ง / Shift+Enter ขึ้นบรรทัด)" data-i18n-placeholder="input.placeholder"></textarea>
+          <textarea id="promptInput" rows="1" placeholder=">> พิมพ์คำสั่ง... (Enter ส่ง / Shift+Enter ขึ้นบรรทัด)"></textarea>
           <button class="send-btn" id="sendBtn" title="Send">➤</button>
         </div>
         <p class="composer-hint">VIRUS GPT · POWERED BY AI HORDE + CROWLLM</p>

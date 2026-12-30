@@ -1427,14 +1427,7 @@ input:focus-visible{
 }
 
 /* ===== Scroll progress bar (top) ===== */
-.scroll-progress{
-  position:fixed;top:0;left:0;
-  height:3px;width:0%;
-  background:linear-gradient(90deg,var(--accent),var(--purple),var(--neon));
-  z-index:9998;
-  transition:width .1s linear;
-  box-shadow:0 0 12px rgba(255,30,60,.75);
-}
+.scroll-progress{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;height:3px !important;width:0% !important;background:linear-gradient(90deg,var(--accent),var(--purple),var(--neon)) !important;z-index:9998 !important;transition:width .1s linear !important;box-shadow:0 0 12px rgba(255,30,60,.75) !important;transform:none !important;margin:0 !important}
 
 /* ===== Custom loading skeleton ===== */
 .skeleton{
@@ -1469,25 +1462,8 @@ input:focus-visible{
 }
 
 /* ===== Toast notification ===== */
-.toast{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
-  background:var(--panel);
-  border:1px solid var(--accent);
-  border-radius:12px;
-  padding:12px 20px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:12px;
-  color:var(--text);
-  box-shadow:0 0 30px rgba(255,30,60,.5);
-  opacity:0;
-  transition:.35s cubic-bezier(.22,1,.36,1);
-  z-index:99999;
-  pointer-events:none;
-}
-.toast.show{
-  opacity:1;
-  transform:translateX(-50%) translateY(0);
-}
+.toast{position:fixed !important;bottom:24px !important;left:0 !important;right:0 !important;margin:0 auto !important;max-width:90vw !important;width:fit-content !important;background:var(--panel) !important;border:1px solid var(--accent) !important;border-radius:12px !important;padding:12px 20px !important;font-family:'JetBrains Mono',monospace !important;font-size:12px !important;color:var(--text) !important;box-shadow:0 0 30px rgba(255,30,60,.5) !important;opacity:0 !important;transform:translateY(80px) !important;transition:.35s !important;z-index:99999 !important;pointer-events:none !important}
+.toast.show{opacity:1 !important;transform:translateY(0) !important}
 .toast.ok{border-color:var(--neon);box-shadow:0 0 30px rgba(0,255,198,.5)}
 .toast.err{border-color:var(--accent);box-shadow:0 0 30px rgba(255,30,60,.5)}
 

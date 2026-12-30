@@ -39,8 +39,8 @@ function stripThink(t) {
   return String(t || "").replace(/<think>[\s\S]*?<\/think>/gi, "").replace(/<think>/gi, "").replace(/<\/think>/gi, "").trim();
 }
 
-function showChat() { if (els.landing) els.landing.hidden = true; if (els.chatApp) els.chatApp.hidden = false; window.scrollTo(0, 0); }
-function showLanding() { if (els.chatApp) els.chatApp.hidden = true; if (els.landing) els.landing.hidden = false; closeSidebar(); window.scrollTo(0, 0); }
+function showChat() { if (els.landing) els.landing.hidden = true; if (els.chatApp) els.chatApp.hidden = false;  }
+function showLanding() { if (els.chatApp) els.chatApp.hidden = true; if (els.landing) els.landing.hidden = false; closeSidebar();  }
 els.enterChatBtn?.addEventListener("click", showChat);
 els.enterTopBtn?.addEventListener("click", showChat);
 els.backLandingBtn?.addEventListener("click", showLanding);
@@ -128,7 +128,7 @@ function renderRecent() {
   if (recentLog.length === 0) { list.innerHTML = '<li class="empty-row">ยังไม่มีคำขอ</li>'; return; }
   list.innerHTML = recentLog.map((r) => `<li><span class="model-name">${escapeHtml(r.model)}</span><span class="tokens">${fmtTokens(r.tokens)}</span></li>`).join("");
 }
-els.viewFullBtn?.addEventListener("click", () => { document.getElementById("activity")?.scrollIntoView({ behavior: "smooth" }); });
+els.viewFullBtn?.addEventListener("click", () => {  });
 
 function initWave() {
   const canvas = els.waveCanvas;
@@ -794,7 +794,7 @@ document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
     if (els.chatApp && !els.chatApp.hidden) {
-      els.promptInput?.focus();
+      
     }
   }
 });

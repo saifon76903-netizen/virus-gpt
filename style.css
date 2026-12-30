@@ -3197,3 +3197,80 @@ html, body {
   max-height: none !important;
   overflow: visible !important;
 }
+
+/* ============ FIX V8: INTRO/LANDING ISOLATION + CREATOR RING + SCROLL ============ */
+
+/* 1. Intro: fixed overlay เต็มจอ z-index สูงสุด */
+.bz-intro, #bzIntro {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--bg, #050507) !important;
+  overflow: hidden !important;
+}
+.bz-intro.hidden, #bzIntro.hidden {
+  display: none !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+/* 2. Landing: ไม่ให้อยู่เหนือ Intro */
+.landing, #landing {
+  position: relative !important;
+  z-index: 1 !important;
+}
+.landing.hidden, #landing.hidden {
+  display: none !important;
+}
+
+/* 3. Creator: วง歯/portal-ring ซ่อนไป ไม่ทับรูป */
+.creator-frame, .creator-avatar {
+  position: relative !important;
+  width: 96px !important;
+  height: 96px !important;
+  max-width: 96px !important;
+  max-height: 96px !important;
+  margin: 0 auto 12px auto !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+}
+.creator-frame img, .creator-avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+.creator-frame .bz-ring-img,
+.creator-frame .portal-ring,
+.creator-frame .bz-ring-logo-img,
+.portal-ring, .bz-ring-img {
+  display: none !important;
+}
+
+/* 4. Creator card: จัดกลาง */
+.creator-card, .creator-section {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 20px 16px !important;
+  gap: 10px !important;
+}
+
+/* 5. กัน auto-scroll: ปิด smooth scroll */
+html { scroll-behavior: auto !important; }
+* { scroll-behavior: auto !important; }
+
+/* 6. Composer: ไม่ focus อัตโนมัติ (กัน scroll ขึ้นเอง) */
+.composer-bar textarea, .composer textarea {
+  scroll-behavior: auto !important;
+}

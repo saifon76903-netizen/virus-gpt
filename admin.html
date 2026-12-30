@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — VIRUS GPT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .admin-wrap{position:relative;z-index:3;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .admin-card{width:100%;max-width:560px;background:var(--panel);border:1px solid rgba(255,30,60,.45);border-radius:20px;padding:28px;box-shadow:0 0 50px rgba(255,30,60,.25)}
+    .admin-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+    .admin-head h1{font-size:20px;font-weight:900;letter-spacing:.5px}
+    .admin-head h1 span{color:var(--accent)}
+    .admin-sub{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:22px}
+    .admin-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+    .admin-field label{font-size:11px;color:var(--neon);font-family:'JetBrains Mono',monospace;letter-spacing:.08em}
+    .admin-field input{background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;padding:12px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;outline:none}
+    .admin-field input:focus{border-color:var(--accent);box-shadow:0 0 14px rgba(255,30,60,.4)}
+    .admin-btn{width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--accent),var(--purple));color:#fff;font-size:14px;font-weight:800;cursor:pointer;transition:.2s;margin-bottom:10px}
+    .admin-btn:hover{box-shadow:0 0 26px rgba(255,30,60,.7)}
+    .admin-btn.secondary{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted)}
+    .admin-btn.secondary:hover{border-color:var(--accent);color:var(--accent)}
+    .admin-msg{font-family:'JetBrains Mono',monospace;font-size:12px;padding:10px 12px;border-radius:9px;margin-bottom:14px;display:none}
+    .admin-msg.ok{display:block;background:rgba(0,255,198,.08);border:1px solid rgba(0,255,198,.35);color:var(--neon)}
+    .admin-msg.err{display:block;background:rgba(255,30,60,.08);border:1px solid rgba(255,30,60,.4);color:var(--accent-2)}
+    .admin-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
+    .admin-stat{background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:12px}
+    .admin-stat span{display:block;font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:.08em;margin-bottom:4px}
+    .admin-stat b{font-size:16px;color:var(--accent-2);font-family:'JetBrains Mono',monospace}
+    .admin-section{border-top:1px solid var(--border);margin-top:20px;padding-top:18px}
+    .admin-section h2{font-size:13px;color:var(--accent-2);font-family:'JetBrains Mono',monospace;letter-spacing:.08em;margin-bottom:12px}
+    .hidden{display:none !important}
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="scanline"></div>
+
+  <div class="admin-wrap">
+    <!-- Login -->
+    <div class="admin-card" id="loginBox">
+      <div class="admin-head">
+        <h1>ADMIN <span>PANEL</span></h1>
+        <span class="badge badge-live">● SECURE</span>
+      </div>
+      <p class="admin-sub">// VIRUS GPT BACKOFFICE</p>
+      <div class="admin-msg" id="loginMsg"></div>
+      <div class="admin-field">
+        <label>รหัสแอดมิน</label>
+        <input type="password" id="adminCode" placeholder="••••••••••" autocomplete="off" />
+      </div>
+      <button class="admin-btn" id="loginBtn">เข้าสู่ระบบ</button>
+      <button class="admin-btn secondary" onclick="location.href='index.html'">← กลับหน้าเว็บ</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="admin-card hidden" id="dashBox">
+      <div class="admin-head">
+        <h1>ADMIN <span>DASHBOARD</span></h1>
+        <button class="icon-btn" id="logoutBtn" title="ออกจากระบบ">✕</button>
+      </div>
+      <p class="admin-sub">// VIRUS GPT CONTROL CENTER</p>
+      <div class="admin-msg" id="dashMsg"></div>
+
+      <div class="admin-stats">
+        <div class="admin-stat">
+          <span>API KEY STATUS</span>
+          <b id="stKeyStatus">—</b>
+        </div>
+        <div class="admin-stat">
+          <span>HORDE PING</span>
+          <b id="stPing">—</b>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h2>API KEY MANAGEMENT</h2>
+        <div class="admin-field">
+          <label>AI HORDE API KEY</label>
+          <input type="text" id="hordeKey" placeholder="ใส่ API Key ใหม่..." autocomplete="off" />
+        </div>
+        <button class="admin-btn" id="saveKeyBtn">บันทึก API KEY ใหม่</button>
+        <button class="admin-btn secondary" id="testKeyBtn">ทดสอบการเชื่อมต่อ</button>
+        <button class="admin-btn secondary" id="clearKeyBtn">ลบคีย์ที่บันทึกไว้</button>
+      </div>
+
+      <div class="admin-section">
+        <h2>SYSTEM</h2>
+        <button class="admin-btn secondary" onclick="location.href='index.html'">← กลับหน้าเว็บ</button>
+        <button class="admin-btn secondary" id="clearDataBtn">ล้างข้อมูลทั้งหมดในเบราว์เซอร์</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

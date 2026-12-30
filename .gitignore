@@ -12,3 +12,6 @@ __pycache__/
 run.sh
 users.db
 users.db-*
+check_overflow.py
+tmp/
+*.bak*

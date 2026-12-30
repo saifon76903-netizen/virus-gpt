@@ -892,3 +892,26 @@ function createThinkingBox(bubble) {
     link.title = "เข้าสู่ระบบ / สมัคร";
   }
 })();
+
+/* ===== FORCE VIEWPORT LOCK ===== */
+(function lockViewport(){
+  function fix() {
+    const vw = window.innerWidth;
+    document.querySelectorAll("*").forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.width > vw + 1 || r.right > vw + 1) {
+        el.style.maxWidth = vw + "px";
+        el.style.boxSizing = "border-box";
+        el.style.overflow = "hidden";
+      }
+    });
+    document.documentElement.style.overflowX = "hidden";
+    document.body.style.overflowX = "hidden";
+    document.documentElement.style.width = "100%";
+    document.body.style.width = "100%";
+  }
+  window.addEventListener("load", fix);
+  window.addEventListener("resize", fix);
+  setTimeout(fix, 1000);
+  setTimeout(fix, 3000);
+})();

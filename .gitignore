@@ -6,7 +6,6 @@ cf.pid
 ngrok.log
 *.bak
 *.bak.*
-assets/
 __pycache__/
 *.pyc
 *.log
